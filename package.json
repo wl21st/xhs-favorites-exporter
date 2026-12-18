@@ -1,0 +1,26 @@
+{
+  "name": "xhs-favorites-exporter",
+  "version": "1.0.0",
+  "description": "一个在真实登录页面中整理小红书首页、关注和默认收藏列表的 Chrome 扩展。它只观察页面已经发出的 XHR，不重放私有 API，也不保存密码。",
+  "main": "content-script.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wl21st/xhs-favorites-exporter.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/wl21st/xhs-favorites-exporter/issues"
+  },
+  "homepage": "https://github.com/wl21st/xhs-favorites-exporter#readme",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

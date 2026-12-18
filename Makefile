@@ -12,6 +12,7 @@ all: check build ## Run the full local SDLC pipeline
 check: lint test ## Run all quality gates
 
 lint: ## Validate JavaScript syntax and the extension manifest
+	@node --check exporter-core.js
 	@node --check content-script.js
 	@node --check page-bridge.js
 	@jq empty manifest.json
@@ -22,6 +23,8 @@ test: ## Verify manifest-referenced resources exist
 		test -f "$$file" || { printf 'Missing resource: %s\n' "$$file" >&2; exit 1; }; \
 	done; \
 	node test/regression.js
+	@node test/integration.js
+	@node test/chromium.js
 
 build: check ## Build the distributable Chrome extension archive
 	@mkdir -p $(BUILD_DIR)
